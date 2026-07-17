@@ -28,3 +28,36 @@ Jika ingin menjalankan aplikasi ini di komputer lokal, ikuti langkah-langkah ber
    ```bash
    git clone [https://github.com/satriawijayantomalang/catalog.git](https://github.com/satriawijayantomalang/catalog.git)
    cd catalog
+
+2. Install Dependencies (Library)
+Karena folder vendor dan node_modules tidak ikut diunggah ke GitHub demi keamanan, Anda wajib mengunduhnya kembali dengan perintah:
+
+Bash
+composer install
+npm install
+npm run build
+3. Konfigurasi Environment (.env)
+Aplikasi butuh pengaturan database. Salin file bawaan dari .env.example dan ubah namanya menjadi .env:
+
+Bash
+cp .env.example .env
+Setelah disalin, buka file .env tersebut di text editor, lalu cari baris DB_DATABASE=. Ubah menjadi nama database yang sudah Anda siapkan di XAMPP/Laragon Anda (misalnya: DB_DATABASE=catalog_db).
+
+4. Generate Application Key
+Jalankan perintah ini untuk membuat kunci keamanan aplikasi:
+
+Bash
+php artisan key:generate
+5. Buat Tabel Database (Migrasi)
+Pastikan MySQL (XAMPP/Laragon) Anda sudah menyala, lalu jalankan perintah ini agar sistem otomatis membuatkan semua struktur tabel aplikasi ke dalam database Anda:
+
+Bash
+php artisan migrate
+6. Nyalakan Server
+Terakhir, jalankan aplikasi dengan perintah:
+
+Bash
+php artisan serve
+Buka browser Anda dan kunjungi http://localhost:8000. Aplikasi InventoriKu sudah siap digunakan!
+
+👨‍💻 Pengembang: Muhammad Satria Wijayanto (NPM: 2410010558) | Kelas: 4D
